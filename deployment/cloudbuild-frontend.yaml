@@ -1,0 +1,19 @@
+substitutions:
+  _IMAGE: frontend:latest
+  # REQUIRED: the deployed backend URL. The build fails if this is left empty or
+  # points to localhost, because it is compiled into the browser bundle.
+  # Override it: --substitutions=_NEXT_PUBLIC_CLEANSET_API_URL=https://<backend-url>
+  _NEXT_PUBLIC_CLEANSET_API_URL: ""
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --build-arg
+      - NEXT_PUBLIC_CLEANSET_API_URL=${_NEXT_PUBLIC_CLEANSET_API_URL}
+      - -t
+      - ${_IMAGE}
+      - .
+
+images:
+  - ${_IMAGE}
