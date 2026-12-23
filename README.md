@@ -1,6 +1,6 @@
-# CleanSet AI
+# CleanSet AI — CSV Data Cleaning
 
-CleanSet AI is a CSV data-cleaning workspace with a Next.js frontend and a FastAPI backend.
+CleanSet AI helps users inspect missing values, compare cleaning results, and export cleaned CSV files with a Next.js interface and a FastAPI backend.
 
 ## Getting Started
 
